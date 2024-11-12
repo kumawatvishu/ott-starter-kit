@@ -8,3 +8,12 @@ export function useProfiles(userId = 1) {
   }
   return [];
 }
+
+export function useContent(genre) {
+  const { appState } = React.useContext(AppContext);
+
+  if (genre && appState.content) {
+    return appState.content.filter((item) => item.genre.includes(genre)) || [];
+  }
+  return appState.content || [];
+}

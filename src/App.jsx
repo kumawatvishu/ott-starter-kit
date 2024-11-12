@@ -6,7 +6,7 @@ import { AppProvider } from "./providers/AppProvider";
 const router = createBrowserRouter(routes);
 createDatabase();
 function App() {
-  console.log(database);
+  
   return (
     <AppProvider>
       <RouterProvider router={router}>
