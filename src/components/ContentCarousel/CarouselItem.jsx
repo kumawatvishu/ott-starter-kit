@@ -1,4 +1,7 @@
-export const CarouselItem = ({ item }) => {
+export const CarouselItem = ({ item, render }) => {
+  if (render) {
+    return render(item);
+  }
   return (
     <div>
       <img src={item.thumbnail} />
