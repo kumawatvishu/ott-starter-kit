@@ -9,6 +9,11 @@ export function useProfiles(userId = 1) {
   return [];
 }
 
+export function useUsers() {
+  const { appState } = React.useContext(AppContext);
+  return appState.users || [];
+}
+
 export function useContent(genre) {
   const { appState } = React.useContext(AppContext);
 

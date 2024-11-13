@@ -110,8 +110,18 @@ function createUsers(number) {
   for (let i = 0; i < number; i++) {
     const user = createUser();
     database["users"].push(user);
+
     createProfiles(3, user.id);
   }
+  const userId = uniqueID();
+  database["users"].push({
+    id: userId,
+    firstName: "Pukhraj",
+    lastName: "PRajapat",
+    email: "pukhraj.prajapat@gmail.com",
+    password: "123456",
+  });
+  createProfiles(3, userId);
 }
 
 function createProfiles(number, userId) {
