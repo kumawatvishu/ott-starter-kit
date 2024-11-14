@@ -8,7 +8,7 @@ export const ProtectedRoute = ({ children }) => {
 
   React.useEffect(() => {
     if (!authUser) navigate("/auth/login");
-  }, []);
+  }, [authUser]);
 
   return children;
 };

@@ -1,6 +1,7 @@
-import { Button, Input } from "@nextui-org/react";
+import { Button, Card, CardBody, Input } from "@nextui-org/react";
 import React from "react";
 import { useAuth } from "../../providers/AuthProvider/hooks";
+import { myAxios } from "../../utils/axios";
 
 export const Login = () => {
   const { login } = useAuth();
@@ -11,10 +12,25 @@ export const Login = () => {
   });
 
   const handleLogin = () => {
-    const response = login(loginCreds.email, loginCreds.password);
-    if (response) {
-      setError(response);
-    }
+    //const response = login(loginCreds.email, loginCreds.password);
+
+    myAxios
+      .post("/login", {
+        ...loginCreds,
+      })
+      .then((response) => {
+        login(response.data.user);
+      })
+      .catch((error) => {
+        if (error.status === 401) {
+          setError({
+            message: "Invalid login credentials",
+          });
+        } else {
+          setError(error);
+        }
+        setTimeout(() => setError(null), 3000);
+      });
   };
 
   return (

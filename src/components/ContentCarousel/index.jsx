@@ -7,7 +7,7 @@ export const ContentCarousel = ({ items, renderItem }) => {
   return (
     <Carousel responsive={responsiveBreakpoints}>
       {items.map((item) => {
-        return <CarouselItem item={item} render={renderItem} />;
+        return <CarouselItem key={item.id} item={item} render={renderItem} />;
       })}
     </Carousel>
   );
