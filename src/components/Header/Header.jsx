@@ -16,6 +16,11 @@ export function Header() {
           <Logo />
         </NavbarBrand>
         <NavbarContent className=" sm:flex gap-4" justify="center">
+        <NavbarItem isActive>
+            <Link to="home" aria-current="page">
+              Home
+            </Link>
+          </NavbarItem>
           <NavbarItem>
             <Link color="foreground" to="/accounts">
               Accounts

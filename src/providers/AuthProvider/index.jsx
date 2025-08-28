@@ -16,6 +16,9 @@ export const AuthProvider = ({ children }) => {
     }
   }, []);
 
+
+  
+
   const logout = React.useCallback(() => {
     setAuthUser(null);
   }, []);

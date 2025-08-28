@@ -1,5 +1,4 @@
 import React from "react";
-import { AppContext } from "../../providers/AppProvider/AppContext";
 import { useProfiles } from "../../providers/AppProvider/hooks";
 import CreateProfileForm from "./CreateProfileForm";
 

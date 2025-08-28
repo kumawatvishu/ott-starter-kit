@@ -1,7 +1,8 @@
-import { Button, Card, CardBody, Input } from "@nextui-org/react";
+import { Button, Card, CardBody, Input, Navbar, NavbarItem } from "@nextui-org/react";
 import React from "react";
 import { useAuth } from "../../providers/AuthProvider/hooks";
 import { myAxios } from "../../utils/axios";
+import { Link } from "react-router-dom";
 
 export const Login = () => {
   const { login } = useAuth();
@@ -69,6 +70,20 @@ export const Login = () => {
         }
       />
       <Button onClick={handleLogin}>Login</Button>
+      <Navbar>
+        <NavbarItem>
+          <Link color="foreground" to="/loginHelp">
+            Forgot password?
+          </Link>
+        </NavbarItem>
+      </Navbar>
+      <Navbar>
+        <NavbarItem>
+          <Link color="foreground" to="/signUp">
+            SignUp
+          </Link>
+        </NavbarItem>
+      </Navbar>
     </div>
   );
 };

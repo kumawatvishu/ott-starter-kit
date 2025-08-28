@@ -8,6 +8,10 @@ import { Movies } from "./viewers/Movies";
 import { ViewerHome } from "./viewers/ViewerHome";
 import { Login } from "./auth/login";
 import { AuthProvider } from "../providers/AuthProvider";
+import { path } from "framer-motion/client";
+import Home from "./viewers/Home";
+import { LoginHelp } from "./auth/LoginHelp";
+import { SignUp } from "./auth/SignUp";
 
 const routes = [
   {
@@ -28,6 +32,14 @@ const routes = [
         element: <Login />,
       },
       {
+        path: "loginHelp",
+        element: <LoginHelp />,
+      },
+      {
+        path: "signUp",
+        element: <SignUp />
+      },
+      {
         path: "browser",
         element: (
           <ProtectedRoute>
@@ -45,6 +57,14 @@ const routes = [
       {
         path: "profiles",
         element: <ManageProfiles />,
+      },
+      {
+        path: "home",
+        element: (
+          <ProtectedRoute>
+            <Home />
+          </ProtectedRoute>
+        ),
       },
     ],
   },
